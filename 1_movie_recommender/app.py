@@ -23,39 +23,52 @@ model = load_model()
 st.sidebar.header("Settings")
 mode = st.sidebar.radio("Recommend by", ["Movie title", "Genres"])
 n_recs = st.sidebar.slider("Number of recommendations", 3, 10, 5)
+languages = ["All"] + sorted(df["language"].unique().tolist())
+selected_language = st.sidebar.selectbox("Language", languages)
+
+# Apply language filter to the title dropdown
+if selected_language == "All":
+    title_options = df["title"].tolist()
+else:
+    title_options = df[df["language"] == selected_language]["title"].tolist()
 
 if mode == "Movie title":
-    selected = st.selectbox("Pick a movie you like:", df["title"].tolist())
-    if st.button("Get Recommendations 🚀"):
-        recs = model.recommend(selected, n=n_recs)
-        st.subheader(f"Because you liked **{selected}**:")
-        for _, row in recs.iterrows():
-            with st.container():
-                cols = st.columns([3, 1, 1, 1])
-                cols[0].write(f"**{row['title']}**")
-                cols[1].write(row['year'])
-                cols[2].write(f"⭐ {row['rating']}")
-                cols[3].progress(float(row['similarity_score']),
-                                 text=f"{row['similarity_score']:.0%}")
-                st.caption(row['genres'])
-                st.divider()
+    if not title_options:
+        st.warning("No movies available for this language.")
+    else:
+        selected = st.selectbox("Pick a movie you like:", title_options)
+        if st.button("Get Recommendations 🚀"):
+            recs = model.recommend(selected, n=n_recs)
+            st.subheader(f"Because you liked **{selected}**:")
+            for _, row in recs.iterrows():
+                with st.container():
+                    cols = st.columns([3, 1, 1, 1, 1])
+                    cols[0].write(f"**{row['title']}**")
+                    cols[1].write(row['language'])
+                    cols[2].write(row['year'])
+                    cols[3].write(f"⭐ {row['rating']}")
+                    cols[4].progress(float(row['similarity_score']),
+                                     text=f"{row['similarity_score']:.0%}")
+                    st.caption(row['genres'])
+                    st.divider()
 
 else:
     all_genres = sorted(set(
         g for genres in df["genres"].str.split() for g in genres
     ))
     selected_genres = st.multiselect("Select genres you enjoy:", all_genres,
-                                     default=["Sci-Fi", "Drama"])
+                                     default=["Action", "Drama"])
     if st.button("Find Movies 🚀") and selected_genres:
-        recs = model.recommend_by_genres(selected_genres, n=n_recs)
+        recs = model.recommend_by_genres(selected_genres, n=n_recs, language=selected_language)
         st.subheader(f"Top picks for {', '.join(selected_genres)}:")
         for _, row in recs.iterrows():
             with st.container():
-                cols = st.columns([3, 1, 1, 1])
+                cols = st.columns([3, 1, 1, 1, 1])
                 cols[0].write(f"**{row['title']}**")
-                cols[1].write(row['year'])
-                cols[2].write(f"⭐ {row['rating']}")
-                cols[3].progress(float(row['similarity_score']),
+                cols[1].write(row['language'])
+                cols[2].write(row['year'])
+                cols[3].write(f"⭐ {row['rating']}")
+                cols[4].progress(float(row['similarity_score']),
                                  text=f"{row['similarity_score']:.0%}")
                 st.caption(row['genres'])
                 st.divider()

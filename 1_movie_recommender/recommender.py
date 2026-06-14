@@ -14,31 +14,63 @@ from sklearn.metrics.pairwise import cosine_similarity
 
 # Sample dataset — replace with MovieLens CSV for a real project
 MOVIES = [
-    {"title": "The Dark Knight",         "genres": "Action Crime Thriller",          "year": 2008, "rating": 9.0},
-    {"title": "Inception",               "genres": "Action Adventure Sci-Fi Thriller","year": 2010, "rating": 8.8},
-    {"title": "The Godfather",           "genres": "Crime Drama",                     "year": 1972, "rating": 9.2},
-    {"title": "Interstellar",            "genres": "Adventure Drama Sci-Fi",          "year": 2014, "rating": 8.6},
-    {"title": "Pulp Fiction",            "genres": "Crime Drama Thriller",            "year": 1994, "rating": 8.9},
-    {"title": "The Matrix",              "genres": "Action Sci-Fi",                   "year": 1999, "rating": 8.7},
-    {"title": "Forrest Gump",            "genres": "Drama Romance",                   "year": 1994, "rating": 8.8},
-    {"title": "Avengers: Endgame",       "genres": "Action Adventure Sci-Fi",         "year": 2019, "rating": 8.4},
-    {"title": "La La Land",              "genres": "Drama Music Romance",             "year": 2016, "rating": 8.0},
-    {"title": "Parasite",                "genres": "Comedy Drama Thriller",           "year": 2019, "rating": 8.5},
-    {"title": "The Shawshank Redemption","genres": "Drama",                           "year": 1994, "rating": 9.3},
-    {"title": "Spirited Away",           "genres": "Animation Adventure Family Fantasy","year": 2001,"rating": 8.6},
-    {"title": "The Prestige",            "genres": "Drama Mystery Sci-Fi Thriller",   "year": 2006, "rating": 8.5},
-    {"title": "Blade Runner 2049",       "genres": "Action Drama Mystery Sci-Fi",     "year": 2017, "rating": 8.0},
-    {"title": "No Country for Old Men",  "genres": "Crime Drama Thriller",            "year": 2007, "rating": 8.2},
-    {"title": "Dune",                    "genres": "Action Adventure Drama Sci-Fi",   "year": 2021, "rating": 8.0},
-    {"title": "Whiplash",                "genres": "Drama Music",                     "year": 2014, "rating": 8.5},
-    {"title": "Mad Max: Fury Road",      "genres": "Action Adventure Sci-Fi",         "year": 2015, "rating": 8.1},
-    {"title": "Her",                     "genres": "Drama Romance Sci-Fi",            "year": 2013, "rating": 8.0},
-    {"title": "Knives Out",              "genres": "Comedy Crime Drama Mystery",      "year": 2019, "rating": 7.9},
-    {"title": "Everything Everywhere",   "genres": "Action Adventure Comedy Drama Sci-Fi","year": 2022,"rating": 7.8},
-    {"title": "A Beautiful Mind",        "genres": "Biography Drama",                 "year": 2001, "rating": 8.2},
-    {"title": "Eternal Sunshine",        "genres": "Drama Romance Sci-Fi",            "year": 2004, "rating": 8.3},
-    {"title": "WALL-E",                  "genres": "Animation Adventure Family Romance Sci-Fi","year": 2008,"rating": 8.4},
-    {"title": "The Grand Budapest Hotel","genres": "Adventure Comedy Crime Drama",    "year": 2014, "rating": 8.1},
+    {"title": "The Dark Knight",         "genres": "Action Crime Thriller",          "year": 2008, "rating": 9.0, "language": "English"},
+    {"title": "Inception",               "genres": "Action Adventure Sci-Fi Thriller","year": 2010, "rating": 8.8, "language": "English"},
+    {"title": "The Godfather",           "genres": "Crime Drama",                     "year": 1972, "rating": 9.2, "language": "English"},
+    {"title": "Interstellar",            "genres": "Adventure Drama Sci-Fi",          "year": 2014, "rating": 8.6, "language": "English"},
+    {"title": "Pulp Fiction",            "genres": "Crime Drama Thriller",            "year": 1994, "rating": 8.9, "language": "English"},
+    {"title": "The Matrix",              "genres": "Action Sci-Fi",                   "year": 1999, "rating": 8.7, "language": "English"},
+    {"title": "Forrest Gump",            "genres": "Drama Romance",                   "year": 1994, "rating": 8.8, "language": "English"},
+    {"title": "Avengers: Endgame",       "genres": "Action Adventure Sci-Fi",         "year": 2019, "rating": 8.4, "language": "English"},
+    {"title": "La La Land",              "genres": "Drama Music Romance",             "year": 2016, "rating": 8.0, "language": "English"},
+    {"title": "Parasite",                "genres": "Comedy Drama Thriller",           "year": 2019, "rating": 8.5, "language": "Korean"},
+    {"title": "The Shawshank Redemption","genres": "Drama",                           "year": 1994, "rating": 9.3, "language": "English"},
+    {"title": "Spirited Away",           "genres": "Animation Adventure Family Fantasy","year": 2001,"rating": 8.6, "language": "Japanese"},
+    {"title": "The Prestige",            "genres": "Drama Mystery Sci-Fi Thriller",   "year": 2006, "rating": 8.5, "language": "English"},
+    {"title": "Blade Runner 2049",       "genres": "Action Drama Mystery Sci-Fi",     "year": 2017, "rating": 8.0, "language": "English"},
+    {"title": "No Country for Old Men",  "genres": "Crime Drama Thriller",            "year": 2007, "rating": 8.2, "language": "English"},
+    {"title": "Dune",                    "genres": "Action Adventure Drama Sci-Fi",   "year": 2021, "rating": 8.0, "language": "English"},
+    {"title": "Whiplash",                "genres": "Drama Music",                     "year": 2014, "rating": 8.5, "language": "English"},
+    {"title": "Mad Max: Fury Road",      "genres": "Action Adventure Sci-Fi",         "year": 2015, "rating": 8.1, "language": "English"},
+    {"title": "Her",                     "genres": "Drama Romance Sci-Fi",            "year": 2013, "rating": 8.0, "language": "English"},
+    {"title": "Knives Out",              "genres": "Comedy Crime Drama Mystery",      "year": 2019, "rating": 7.9, "language": "English"},
+    {"title": "Everything Everywhere",   "genres": "Action Adventure Comedy Drama Sci-Fi","year": 2022,"rating": 7.8, "language": "English"},
+    {"title": "A Beautiful Mind",        "genres": "Biography Drama",                 "year": 2001, "rating": 8.2, "language": "English"},
+    {"title": "Eternal Sunshine",        "genres": "Drama Romance Sci-Fi",            "year": 2004, "rating": 8.3, "language": "English"},
+    {"title": "WALL-E",                  "genres": "Animation Adventure Family Romance Sci-Fi","year": 2008,"rating": 8.4, "language": "English"},
+    {"title": "The Grand Budapest Hotel","genres": "Adventure Comedy Crime Drama",    "year": 2014, "rating": 8.1, "language": "English"},
+
+    # ── Telugu ──────────────────────────────────────────────────────────────
+    {"title": "Baahubali: The Beginning","genres": "Action Adventure Drama Fantasy",  "year": 2015, "rating": 8.0, "language": "Telugu"},
+    {"title": "Baahubali 2: The Conclusion","genres": "Action Adventure Drama Fantasy","year": 2017, "rating": 8.1, "language": "Telugu"},
+    {"title": "RRR",                     "genres": "Action Drama History",            "year": 2022, "rating": 7.9, "language": "Telugu"},
+    {"title": "Saaho",                   "genres": "Action Thriller",                  "year": 2019, "rating": 5.5, "language": "Telugu"},
+    {"title": "Bharat Ane Nenu",         "genres": "Action Drama Politics",            "year": 2018, "rating": 7.4, "language": "Telugu"},
+    {"title": "Pushpa: The Rise",        "genres": "Action Crime Drama",               "year": 2021, "rating": 7.6, "language": "Telugu"},
+    {"title": "Arjun Reddy",             "genres": "Drama Romance",                    "year": 2017, "rating": 8.1, "language": "Telugu"},
+    {"title": "Eega",                    "genres": "Action Fantasy Romance Thriller",  "year": 2012, "rating": 7.7, "language": "Telugu"},
+    {"title": "Magadheera",              "genres": "Action Fantasy Romance",           "year": 2009, "rating": 7.8, "language": "Telugu"},
+    {"title": "Sita Ramam",              "genres": "Drama Romance War",                "year": 2022, "rating": 8.4, "language": "Telugu"},
+
+    # ── Tamil ───────────────────────────────────────────────────────────────
+    {"title": "Vikram",                  "genres": "Action Thriller",                  "year": 2022, "rating": 8.3, "language": "Tamil"},
+    {"title": "Master",                  "genres": "Action Thriller",                  "year": 2021, "rating": 7.3, "language": "Tamil"},
+    {"title": "Kaithi",                  "genres": "Action Thriller",                  "year": 2019, "rating": 8.4, "language": "Tamil"},
+    {"title": "96",                      "genres": "Drama Romance",                    "year": 2018, "rating": 8.5, "language": "Tamil"},
+    {"title": "Soorarai Pottru",         "genres": "Drama",                            "year": 2020, "rating": 8.7, "language": "Tamil"},
+    {"title": "Asuran",                  "genres": "Action Drama",                     "year": 2019, "rating": 8.4, "language": "Tamil"},
+    {"title": "Super Deluxe",            "genres": "Drama Mystery Thriller",           "year": 2019, "rating": 8.3, "language": "Tamil"},
+    {"title": "Jai Bhim",                "genres": "Crime Drama",                      "year": 2021, "rating": 8.8, "language": "Tamil"},
+
+    # ── Hindi ───────────────────────────────────────────────────────────────
+    {"title": "3 Idiots",                "genres": "Comedy Drama",                     "year": 2009, "rating": 8.4, "language": "Hindi"},
+    {"title": "Dangal",                  "genres": "Action Biography Drama Sport",     "year": 2016, "rating": 8.3, "language": "Hindi"},
+    {"title": "Zindagi Na Milegi Dobara","genres": "Comedy Drama",                     "year": 2011, "rating": 8.2, "language": "Hindi"},
+    {"title": "Gangs of Wasseypur",      "genres": "Action Crime Drama",               "year": 2012, "rating": 8.2, "language": "Hindi"},
+    {"title": "Andhadhun",               "genres": "Crime Mystery Thriller",           "year": 2018, "rating": 8.2, "language": "Hindi"},
+    {"title": "Queen",                   "genres": "Adventure Comedy Drama",           "year": 2013, "rating": 8.2, "language": "Hindi"},
+    {"title": "Pink",                    "genres": "Crime Drama Thriller",             "year": 2016, "rating": 8.1, "language": "Hindi"},
+    {"title": "Gully Boy",               "genres": "Drama Music",                      "year": 2019, "rating": 8.0, "language": "Hindi"},
 ]
 
 df = pd.DataFrame(MOVIES)
@@ -82,23 +114,30 @@ class MovieRecommender:
         top_indices = [i for i, _ in scores if i != idx][:n]
         top_scores  = [s for i, s in scores if i != idx][:n]
 
-        result = self.df.iloc[top_indices][["title", "genres", "year", "rating"]].copy()
+        result = self.df.iloc[top_indices][["title", "genres", "language", "year", "rating"]].copy()
         result["similarity_score"] = [round(s, 4) for s in top_scores]
         result = result.reset_index(drop=True)
         result.index += 1   # 1-based ranking
         return result
 
-    def recommend_by_genres(self, genres: list, n: int = 5) -> pd.DataFrame:
+    def recommend_by_genres(self, genres: list, n: int = 5, language: str = None) -> pd.DataFrame:
         """
         Recommend movies based on a list of genre strings.
         Useful when the user hasn't watched any specific movie.
+        Optionally filter by language (e.g. 'Telugu', 'Tamil', 'Hindi').
         """
         query_vec = self.tfidf.transform([" ".join(genres)])
         scores = cosine_similarity(query_vec, self.tfidf_matrix).flatten()
-        top_indices = scores.argsort()[::-1][:n]
 
-        result = self.df.iloc[top_indices][["title", "genres", "year", "rating"]].copy()
-        result["similarity_score"] = [round(scores[i], 4) for i in top_indices]
+        if language and language != "All":
+            valid_idx = np.where((self.df["language"] == language).values)[0]
+        else:
+            valid_idx = np.arange(len(self.df))
+
+        ranked = sorted(valid_idx, key=lambda i: scores[i], reverse=True)[:n]
+
+        result = self.df.iloc[ranked][["title", "genres", "language", "year", "rating"]].copy()
+        result["similarity_score"] = [round(scores[i], 4) for i in ranked]
         result = result.reset_index(drop=True)
         result.index += 1
         return result
